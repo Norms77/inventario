@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <script src="js/bootstrap.min.js"></script>
+  <title>Materiales Arduino & Robótica</title>
+
+  <style>
+    .card-img-top {
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover .card-img-top {
+      transform: scale(1.1);
+      object-fit: cover;
+    }
+
+    .card {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">TECBOT</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pedidos">Mis Pedidos</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- CARRUSEL -->
+<div class="container mt-3">
+  <div class="carousel slide carousel-fade" id="mycarousel" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active" data-bs-interval="3000">
+        <img class="d-block w-100 img-fluid" src="img/carousel1.jpg" alt="Arduino">
+        <div class="carousel-caption">
+          <h5>Materiales de Arduino</h5>
+          <p>Explora sensores, placas y más</p>
+        </div>
+      </div>
+      <div class="carousel-item" data-bs-interval="3000">
+        <img class="d-block w-100 img-fluid" src="img/carousel2.jpg" alt="Robótica">
+        <div class="carousel-caption">
+          <h5>Kits de Robótica</h5>
+          <p>Todo para construir tu robot</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#mycarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mycarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</div>
+
+<!-- BUSCADOR -->
+<div class="container mt-4" id="catalogo">
+  <h3>Catálogo de Materiales</h3>
+  <input
+          id="searchInput"
+          class="form-control mb-4"
+          type="search"
+          placeholder="Buscar material..."
+  />
+
+  <!-- TARJETAS -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+
+       <!-- Tarjeta 1 -->
+    <div class="col searchable-card" data-name="arduino uno">
+      <div class="card h-100">
+        <img src="img/arduinouno.jpg" class="card-img-top" alt="Arduino UNO" style="height: 150px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">
+            <img src="img/arduinouno.jpg" alt="Arduino UNO" style="width: 30px; height: 30px; margin-right: 10px; border-radius: 50%;">
+            Arduino UNO
+          </h5>
+          <p class="card-text">Placa microcontroladora básica ideal para principiantes.</p>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-primary w-100" onclick="addToOrder('Arduino UNO')">Solicitar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta 2 -->
+    <div class="col searchable-card" data-name="sensor ultrasonico">
+      <div class="card h-100">
+        <img src="img/sensorultrasonico.png" class="card-img-top" alt="Sensor Ultrasónico" style="height: 150px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">
+            <img src="img/sensorultrasonico.png" alt="Sensor Ultrasónico" style="width: 30px; height: 30px; margin-right: 10px; border-radius: 50%;">
+            Sensor Ultrasónico
+          </h5>
+          <p class="card-text">Mide distancias con precisión usando ondas de sonido.</p>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-primary w-100" onclick="addToOrder('Sensor Ultrasónico')">Solicitar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta 3 -->
+    <div class="col searchable-card" data-name="servo motor">
+      <div class="card h-100">
+        <img src="img/servomotor.jpg" class="card-img-top" alt="Servo Motor" style="height: 150px; object-fit: cover;">
+        <div class="card-body">
+          <h5 class="card-title">
+            <img src="img/servomotor.jpg" alt="Servo Motor" style="width: 30px; height: 30px; margin-right: 10px; border-radius: 50%;">
+            Servo Motor
+          </h5>
+          <p class="card-text">Motor de posición para brazos robóticos y proyectos de movimiento.</p>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-primary w-100" onclick="addToOrder('Servo Motor')">Solicitar</button>
+        </div>
+      </div>
+    </div>
+
+<!-- ...existing code... -->
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const cards = document.querySelectorAll('.searchable-card');
+
+  searchInput.addEventListener('keyup', function() {
+    const searchTerm = this.value.toLowerCase();
+    
+    cards.forEach(card => {
+      const cardName = card.getAttribute('data-name');
+      if (cardName.includes(searchTerm)) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+
+  function addToOrder(materialName) {
+    const table = document.querySelector('table tbody');
+    let found = false;
+
+    // Busca si el material ya existe en la tabla
+    const rows = table.querySelectorAll('tr');
+    rows.forEach(row => {
+      const materialCell = row.cells[1];
+      if (materialCell.textContent === materialName) {
+        const cantidadCell = row.cells[2];
+        cantidadCell.textContent = parseInt(cantidadCell.textContent) + 1;
+        found = true;
+      }
+    });
+
+    // Si no existe, crea una nueva fila
+    if (!found) {
+      const newRow = table.insertRow();
+      const rowNumber = table.querySelectorAll('tr').length;
+      newRow.innerHTML = `
+        <td>${rowNumber}</td>
+        <td>${materialName}</td>
+        <td>1</td>
+        <td><span class="badge bg-success">Solicitado</span></td>
+        <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteRow(this)">Eliminar</button></td>
+      `;
+    }
+
+    // Scroll automático a la sección de pedidos
+    document.getElementById('pedidos').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function deleteRow(button) {
+    button.closest('tr').remove();
+  }
+</script>
+    <!-- Agrega más tarjetas aquí con el mismo bloque <div class="col">...</div> -->
+
+  </div>
+</div>
+
+<!-- SECCIÓN DE PEDIDOS -->
+<div class="container mt-5 mb-5" id="pedidos">
+  <h3>Mis Pedidos</h3>
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+    <tr>
+      <th>#</th>
+      <th>Material</th>
+      <th>Cantidad</th>
+      <th>Estado</th>
+      <th>Acción</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td>1</td>
+      <td>Arduino UNO</td>
+      <td>2</td>
+      <td><span class="badge bg-warning">Pendiente</span></td>
+      <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteRow(this)">Eliminar</button></td>
+    </tr>
+    <!-- Aquí irán los pedidos dinámicos en el futuro -->
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
